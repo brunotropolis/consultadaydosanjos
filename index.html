@@ -35,16 +35,15 @@ a{text-decoration:none;color:inherit}
 /* ── DISCOUNT BAR ── */
 #discount-bar{position:sticky;top:0;z-index:999;background:linear-gradient(90deg,#1D6872 0%,#D94F6E 100%);padding:10px 20px}
 .dbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
-.dbar-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
-.dbar-text{font-size:13px;color:rgba(255,255,255,.85);font-weight:400;white-space:nowrap}
-.dbar-timer{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.2);border-radius:10px;padding:4px 12px}
-.dbar-unit{display:flex;flex-direction:column;align-items:center;min-width:28px}
-.dbar-unit span{font-size:16px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.dbar-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 18px;font-size:15px;font-weight:700;color:#fff;white-space:nowrap;letter-spacing:.03em}
+.dbar-timer{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 16px}
+.dbar-unit{display:flex;flex-direction:column;align-items:center;min-width:32px}
+.dbar-unit span{font-size:20px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
 .dbar-unit small{font-size:9px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.05em}
-.dbar-sep{font-size:15px;font-weight:700;color:rgba(255,255,255,.4);margin-bottom:8px}
-.price-de{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:2px}
-.price-de s{color:rgba(255,255,255,.35)}
-@media(max-width:600px){.dbar-text{display:none}.dbar-inner{gap:10px}}
+.dbar-sep{font-size:18px;font-weight:700;color:rgba(255,255,255,.4);margin-bottom:10px}
+.price-de{font-size:18px;color:rgba(255,255,255,.6);margin-bottom:4px;font-weight:500}
+.price-de s{color:rgba(255,255,255,.45);font-size:20px}
+@media(max-width:600px){.dbar-badge{font-size:12px;padding:4px 12px}.dbar-inner{gap:10px}}
 
 /* ── HERO ── */
 .hero{background:var(--teal);position:relative;overflow:hidden}
@@ -450,14 +449,22 @@ a{text-decoration:none;color:inherit}
 .price-glass{
   display:inline-flex;flex-direction:column;align-items:center;
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
-  border-radius:20px;padding:28px 48px;margin-bottom:32px;backdrop-filter:blur(8px)
+  border-radius:20px;padding:32px 56px;margin-bottom:32px;backdrop-filter:blur(8px)
 }
-.price-from{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:6px}
-.price-main{font-family:var(--serif);font-size:54px;color:#fff;line-height:1;letter-spacing:-.03em}
-.price-main sup{font-size:24px;vertical-align:super}
+.price-from{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:6px}
+.price-main{font-family:var(--serif);font-size:64px;color:#fff;line-height:1;letter-spacing:-.03em}
+.price-main sup{font-size:28px;vertical-align:super}
 .price-or{font-size:12px;color:rgba(255,255,255,.38);margin:8px 0 4px}
 .price-install{font-size:14px;color:rgba(255,255,255,.62)}
 .price-install strong{color:#fff}
+.promo-countdown{margin-bottom:24px;text-align:center}
+.promo-label{font-size:12px;font-weight:700;letter-spacing:.15em;color:rgba(255,255,255,.5);margin-bottom:10px}
+.promo-timer{display:inline-flex;align-items:center;gap:8px;background:rgba(217,79,110,.35);border:1px solid rgba(217,79,110,.5);border-radius:14px;padding:10px 24px}
+.promo-unit{display:flex;flex-direction:column;align-items:center;min-width:40px}
+.promo-unit span{font-size:28px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.promo-unit small{font-size:10px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.05em;margin-top:2px}
+.promo-sep{font-size:24px;font-weight:700;color:rgba(255,255,255,.35);margin-bottom:14px}
+.price-discount-tag{background:var(--rose);color:#fff;font-size:16px;font-weight:700;letter-spacing:.08em;padding:6px 20px;border-radius:99px;margin-bottom:12px;display:inline-block}
 .trust-row{display:flex;align-items:center;justify-content:center;gap:24px;margin-top:24px;flex-wrap:wrap}
 .trust-item{font-size:12px;color:rgba(255,255,255,.42);display:flex;align-items:center;gap:6px}
 .trust-item svg{stroke:rgba(255,255,255,.42);width:14px;height:14px;stroke-width:2;fill:none}
@@ -611,8 +618,7 @@ a{text-decoration:none;color:inherit}
 <!-- ══ BARRA DE DESCONTO ══════════════════════════ -->
 <div id="discount-bar">
   <div class="dbar-inner">
-    <span class="dbar-badge">🔥 33% OFF</span>
-    <span class="dbar-text">Consulta em promoção — encerra domingo às 23h59</span>
+    <span class="dbar-badge">VOCÊ GANHOU 33% DE DESCONTO</span>
     <div class="dbar-timer">
       <div class="dbar-unit"><span id="cnt-d">--</span><small>dias</small></div>
       <div class="dbar-sep">:</div>
@@ -965,7 +971,21 @@ a{text-decoration:none;color:inherit}
         <p>Essa consulta é indicada para bebês de 0 a 12 meses que estão com dificuldade de sono e/ou amamentação, e mães que querem orientações práticas e personalizadas, não apenas mais informação.</p>
       </div>
 
+      <div class="promo-countdown">
+        <p class="promo-label">OFERTA EXPIRA EM</p>
+        <div class="promo-timer">
+          <div class="promo-unit"><span id="cnt2-d">--</span><small>dias</small></div>
+          <div class="promo-sep">:</div>
+          <div class="promo-unit"><span id="cnt2-h">--</span><small>hrs</small></div>
+          <div class="promo-sep">:</div>
+          <div class="promo-unit"><span id="cnt2-m">--</span><small>min</small></div>
+          <div class="promo-sep">:</div>
+          <div class="promo-unit"><span id="cnt2-s">--</span><small>seg</small></div>
+        </div>
+      </div>
+
       <div class="price-glass">
+        <p class="price-discount-tag">33% DE DESCONTO</p>
         <p class="price-de">de <s>R$ 597</s></p>
         <p class="price-from">à vista por</p>
         <p class="price-main"><sup>R$</sup>397</p>
@@ -974,7 +994,7 @@ a{text-decoration:none;color:inherit}
       </div>
 
       <br>
-      <a href="#" class="btn-cta">
+      <a href="https://payfast.greenn.com.br/122437/offer/9lergg?cupom=DESCESPECIAL&ch_id=22216" class="btn-cta">
         Quero minha hora com a Day
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
@@ -1037,15 +1057,19 @@ a{text-decoration:none;color:inherit}
     t.setDate(t.getDate()+days);t.setHours(23,59,0,0);return t;
   }
   function pad(n){return String(n).padStart(2,'0')}
+  function setTimer(prefix,diff){
+    document.getElementById(prefix+'-d').textContent=pad(Math.floor(diff/86400000));
+    document.getElementById(prefix+'-h').textContent=pad(Math.floor(diff/3600000)%24);
+    document.getElementById(prefix+'-m').textContent=pad(Math.floor(diff/60000)%60);
+    document.getElementById(prefix+'-s').textContent=pad(Math.floor(diff/1000)%60);
+  }
   function tick(){
-    var target=getTarget(),bar=document.getElementById('discount-bar');
-    if(!target){bar.style.display='none';return;}
-    bar.style.display='';
+    var target=getTarget(),bar=document.getElementById('discount-bar'),promo=document.querySelector('.promo-countdown');
+    if(!target){bar.style.display='none';if(promo)promo.style.display='none';return;}
+    bar.style.display='';if(promo)promo.style.display='';
     var diff=Math.max(0,target-new Date());
-    document.getElementById('cnt-d').textContent=pad(Math.floor(diff/86400000));
-    document.getElementById('cnt-h').textContent=pad(Math.floor(diff/3600000)%24);
-    document.getElementById('cnt-m').textContent=pad(Math.floor(diff/60000)%60);
-    document.getElementById('cnt-s').textContent=pad(Math.floor(diff/1000)%60);
+    setTimer('cnt',diff);
+    setTimer('cnt2',diff);
   }
   tick();setInterval(tick,1000);
 })();
