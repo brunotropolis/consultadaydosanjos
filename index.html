@@ -32,6 +32,20 @@ body{font-family:var(--sans);background:var(--cream);color:var(--ink);overflow-x
 img{display:block;max-width:100%}
 a{text-decoration:none;color:inherit}
 
+/* ── DISCOUNT BAR ── */
+#discount-bar{position:sticky;top:0;z-index:999;background:linear-gradient(90deg,#1D6872 0%,#D94F6E 100%);padding:10px 20px}
+.dbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.dbar-badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 12px;font-size:13px;font-weight:700;color:#fff;white-space:nowrap}
+.dbar-text{font-size:13px;color:rgba(255,255,255,.85);font-weight:400;white-space:nowrap}
+.dbar-timer{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.2);border-radius:10px;padding:4px 12px}
+.dbar-unit{display:flex;flex-direction:column;align-items:center;min-width:28px}
+.dbar-unit span{font-size:16px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums;line-height:1}
+.dbar-unit small{font-size:9px;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.05em}
+.dbar-sep{font-size:15px;font-weight:700;color:rgba(255,255,255,.4);margin-bottom:8px}
+.price-de{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:2px}
+.price-de s{color:rgba(255,255,255,.35)}
+@media(max-width:600px){.dbar-text{display:none}.dbar-inner{gap:10px}}
+
 /* ── HERO ── */
 .hero{background:var(--teal);position:relative;overflow:hidden}
 .hero-blob1{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,.05);top:-120px;right:-120px;pointer-events:none}
@@ -594,6 +608,23 @@ a{text-decoration:none;color:inherit}
 </head>
 <body>
 
+<!-- ══ BARRA DE DESCONTO ══════════════════════════ -->
+<div id="discount-bar">
+  <div class="dbar-inner">
+    <span class="dbar-badge">🔥 33% OFF</span>
+    <span class="dbar-text">Consulta em promoção — encerra domingo às 23h59</span>
+    <div class="dbar-timer">
+      <div class="dbar-unit"><span id="cnt-d">--</span><small>dias</small></div>
+      <div class="dbar-sep">:</div>
+      <div class="dbar-unit"><span id="cnt-h">--</span><small>hrs</small></div>
+      <div class="dbar-sep">:</div>
+      <div class="dbar-unit"><span id="cnt-m">--</span><small>min</small></div>
+      <div class="dbar-sep">:</div>
+      <div class="dbar-unit"><span id="cnt-s">--</span><small>seg</small></div>
+    </div>
+  </div>
+</div>
+
 <!-- ══ HERO ═════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-blob1"></div>
@@ -935,6 +966,7 @@ a{text-decoration:none;color:inherit}
       </div>
 
       <div class="price-glass">
+        <p class="price-de">de <s>R$ 597</s></p>
         <p class="price-from">à vista por</p>
         <p class="price-main"><sup>R$</sup>397</p>
         <p class="price-or">ou parcelado em</p>
@@ -996,6 +1028,28 @@ a{text-decoration:none;color:inherit}
 
 
 <script>
+// Countdown — válido até domingo 23h59, zona morta dom 23h59 → seg 00h10
+(function(){
+  function getTarget(){
+    var now=new Date(),day=now.getDay(),h=now.getHours(),m=now.getMinutes();
+    if((day===0&&h===23&&m>=59)||(day===1&&h===0&&m<10))return null;
+    var t=new Date(now),days=day===0?0:7-day;
+    t.setDate(t.getDate()+days);t.setHours(23,59,0,0);return t;
+  }
+  function pad(n){return String(n).padStart(2,'0')}
+  function tick(){
+    var target=getTarget(),bar=document.getElementById('discount-bar');
+    if(!target){bar.style.display='none';return;}
+    bar.style.display='';
+    var diff=Math.max(0,target-new Date());
+    document.getElementById('cnt-d').textContent=pad(Math.floor(diff/86400000));
+    document.getElementById('cnt-h').textContent=pad(Math.floor(diff/3600000)%24);
+    document.getElementById('cnt-m').textContent=pad(Math.floor(diff/60000)%60);
+    document.getElementById('cnt-s').textContent=pad(Math.floor(diff/1000)%60);
+  }
+  tick();setInterval(tick,1000);
+})();
+
 function toggleFaq(btn){btn.closest('.faq-item').classList.toggle('open')}
 const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('v');obs.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll('.r').forEach(el=>obs.observe(el));
