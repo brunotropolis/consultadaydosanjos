@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&family=Quicksand:wght@400;500;600;700&display=swap"></noscript>
 <style>
 :root {
   --teal:      #2A8A98;
@@ -611,23 +613,114 @@ a{text-decoration:none;color:inherit}
   /* bio socials */
   .bio-socials{flex-direction:column}
 }
+
+/* ── TOPBAR SEMANA DA MATERNIDADE LEVE ── */
+.db-topbar{
+  --db-fundo:#F4D9E4;--db-roxo:#6A3FA0;--db-roxo-escuro:#4A2A78;
+  --db-rosa:#D94D8C;--db-rosa-claro:#FFEAF1;--db-branco:#FFFFFF;
+  font-family:'Quicksand',sans-serif;background:var(--db-fundo);
+  width:100%;display:flex;justify-content:center;
+  padding:10px 24px;box-sizing:border-box;position:relative;overflow:hidden;
+}
+.db-topbar::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--db-roxo),transparent);opacity:.35}
+.db-topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--db-roxo),transparent);opacity:.35}
+.db-topbar .db-inner{width:min(1040px,100%);display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:nowrap}
+.db-topbar .db-logo-text{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex-shrink:0;padding:2px 10px 2px 0;border-right:1px solid rgba(106,63,160,.3)}
+.db-topbar .db-logo-semana{font-family:'Quicksand',sans-serif;font-size:11px;font-weight:500;color:var(--db-roxo);letter-spacing:1.5px;text-transform:lowercase;margin:0 0 3px 0}
+.db-topbar .db-logo-maternidade{font-family:'Poppins',sans-serif;font-size:20px;font-weight:800;color:var(--db-roxo-escuro);letter-spacing:2px;line-height:1;margin:0}
+.db-topbar .db-logo-leve{font-family:'Poppins',sans-serif;font-size:14px;font-weight:400;color:var(--db-rosa);letter-spacing:3px;line-height:1;margin:4px 0 0 0;font-style:italic;text-transform:uppercase}
+.db-topbar .db-middle{text-align:left;background:var(--db-roxo);padding:10px 18px;border-radius:10px;border:1px solid rgba(255,255,255,.25);box-shadow:0 3px 10px rgba(74,42,120,.25);flex-shrink:0}
+.db-topbar .db-linha1,.db-topbar .db-linha2{font-family:'Quicksand',sans-serif;font-size:17px;font-weight:500;color:var(--db-branco);line-height:1.35;white-space:nowrap;margin:0}
+.db-topbar .db-destaque{font-family:'Poppins',sans-serif;font-weight:800;color:var(--db-rosa-claro);font-size:18px;letter-spacing:.5px}
+.db-topbar .db-right{flex-shrink:0;border-left:1px solid rgba(106,63,160,.3);padding-left:18px}
+.db-topbar .db-timer{display:flex;align-items:center;gap:5px}
+.db-topbar .db-box{border:1px solid rgba(106,63,160,.35);border-radius:8px;padding:6px 10px;min-width:50px;text-align:center;box-sizing:border-box;background:var(--db-branco)}
+.db-topbar .db-num{font-family:'Poppins',sans-serif;font-size:22px;font-weight:700;color:var(--db-roxo-escuro);line-height:1;letter-spacing:.5px}
+.db-topbar .db-lab{font-family:'Quicksand',sans-serif;font-size:8px;font-weight:700;color:var(--db-rosa);margin-top:3px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.db-topbar .db-sep{font-family:'Poppins',sans-serif;font-size:20px;font-weight:600;color:var(--db-roxo);opacity:.55;line-height:1;margin-bottom:12px}
+@media(max-width:700px){
+  .db-topbar{padding:10px 14px}
+  .db-topbar .db-inner{display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-template-areas:"logo timer" "text text";gap:8px 14px;align-items:center;justify-content:center;width:100%}
+  .db-topbar .db-logo-text{grid-area:logo;border-right:none;padding:0;align-items:center;justify-self:end}
+  .db-topbar .db-right{grid-area:timer;border-left:none;padding-left:0;justify-self:start}
+  .db-topbar .db-middle{grid-area:text;text-align:center;padding:8px 14px;width:100%;box-sizing:border-box}
+  .db-topbar .db-logo-semana{font-size:9px;margin-bottom:2px}
+  .db-topbar .db-logo-maternidade{font-size:16px;letter-spacing:1.2px}
+  .db-topbar .db-logo-leve{font-size:11px;letter-spacing:2px;margin-top:3px}
+  .db-topbar .db-linha1,.db-topbar .db-linha2{font-size:13px;white-space:normal;line-height:1.3}
+  .db-topbar .db-destaque{font-size:14px}
+  .db-topbar .db-timer{gap:3px}
+  .db-topbar .db-sep{display:none}
+  .db-topbar .db-box{padding:4px 6px;min-width:38px;border-radius:6px}
+  .db-topbar .db-num{font-size:16px}
+  .db-topbar .db-lab{font-size:7px;margin-top:2px;letter-spacing:.5px}
+}
+
+/* ── DEALBOX MATERNIDADE LEVE ── */
+.mrn-dealbox,.mrn-dealbox *{box-sizing:border-box;font-family:'Quicksand',system-ui,sans-serif}
+.mrn-dealbox{
+  --mrn-fundo:#F4D9E4;--mrn-roxo:#6A3FA0;--mrn-roxo-escuro:#4A2A78;
+  --mrn-rosa:#D94D8C;--mrn-rosa-claro:#FFEAF1;--mrn-branco:#FFFFFF;
+  width:100%;max-width:480px;margin:0 auto;background:var(--mrn-fundo);
+  border-radius:20px;padding:24px 22px;color:var(--mrn-roxo-escuro);
+  overflow:hidden;border:1px solid rgba(106,63,160,.15);
+  box-shadow:0 8px 24px rgba(74,42,120,.1);
+}
+.mrn-logo{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding:4px 0 14px}
+.mrn-logo-semana{font-family:'Quicksand',sans-serif;font-size:12px;font-weight:500;color:var(--mrn-roxo);letter-spacing:1.5px;text-transform:lowercase;margin:0 0 4px 0}
+.mrn-logo-maternidade{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:var(--mrn-roxo-escuro);letter-spacing:2.5px;line-height:1;margin:0}
+.mrn-logo-leve{font-family:'Poppins',sans-serif;font-size:15px;font-weight:400;color:var(--mrn-rosa);letter-spacing:3.5px;line-height:1;margin:6px 0 0 0;font-style:italic;text-transform:uppercase}
+.mrn-divider{height:1px;width:100%;background:linear-gradient(90deg,transparent,rgba(106,63,160,.35),transparent);margin:4px 0}
+.mrn-destaque{text-align:center;padding:14px 0 10px}
+.mrn-destaque-pre{font-family:'Quicksand',sans-serif;font-size:11px;font-weight:600;color:var(--mrn-rosa);letter-spacing:2.5px;text-transform:uppercase;margin:0 0 6px 0}
+.mrn-destaque-valor{font-family:'Poppins',sans-serif;font-size:clamp(22px,5vw,30px);font-weight:800;color:var(--mrn-roxo);letter-spacing:1px;text-transform:uppercase;line-height:1;margin:0}
+.mrn-timer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px 0 18px}
+.mrn-tcard{background:var(--mrn-branco);border:1px solid rgba(106,63,160,.25);border-radius:10px;padding:10px 4px;text-align:center;min-width:0}
+.mrn-tval{font-family:'Poppins',sans-serif;font-weight:700;color:var(--mrn-roxo-escuro);font-size:clamp(20px,4vw,32px);line-height:1;letter-spacing:.5px}
+.mrn-tlab{font-family:'Quicksand',sans-serif;font-weight:700;margin-top:4px;font-size:9px;line-height:1;color:var(--mrn-rosa);text-transform:uppercase;letter-spacing:1px}
+.mrn-offer{text-align:center;display:flex;flex-direction:column;align-items:center;padding:16px 0 6px}
+.mrn-old{font-family:'Quicksand',sans-serif;font-weight:500;font-size:15px;margin:0 0 2px;text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:rgba(74,42,120,.5);color:rgba(74,42,120,.6)}
+.mrn-por{font-family:'Quicksand',sans-serif;font-weight:600;font-size:10px;margin:0 0 10px;color:var(--mrn-rosa);letter-spacing:2.5px;text-transform:uppercase}
+.mrn-installment-pill{display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 10px);background:var(--mrn-roxo);color:var(--mrn-branco);border-radius:999px;padding:14px 32px;font-family:'Poppins',sans-serif;font-weight:800;font-size:clamp(22px,5vw,34px);letter-spacing:-.3px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 16px rgba(74,42,120,.25);border:1px solid rgba(255,255,255,.2)}
+.mrn-sub{font-family:'Quicksand',sans-serif;font-weight:500;margin:12px auto 0;font-size:13px;color:var(--mrn-roxo-escuro);text-align:center}
+.mrn-sub strong{font-family:'Poppins',sans-serif;font-weight:700;color:var(--mrn-roxo)}
+.mrn-coupon{padding:14px 0 2px;width:100%;display:flex;justify-content:center}
+.mrn-pill{max-width:calc(100% - 10px);background:var(--mrn-branco);border:1.5px dashed var(--mrn-rosa);border-radius:12px;padding:10px 20px;display:inline-flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.mrn-pilltxt{font-family:'Quicksand',sans-serif;font-weight:600;font-size:11px;color:var(--mrn-rosa);line-height:1.1;letter-spacing:1.5px;text-transform:uppercase}
+.mrn-code{font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--mrn-roxo-escuro);line-height:1;letter-spacing:1.5px}
+.mrn-cta-btn{display:block;width:100%;margin-top:18px;background:var(--mrn-rosa);color:var(--mrn-branco);font-family:'Poppins',sans-serif;font-weight:800;font-size:16px;letter-spacing:1px;text-transform:uppercase;text-align:center;text-decoration:none;padding:16px 20px;border-radius:12px;border:none;cursor:pointer;box-shadow:0 6px 16px rgba(217,77,140,.35);transition:transform .2s ease,box-shadow .2s ease}
+.mrn-cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(217,77,140,.45)}
 </style>
 </head>
 <body>
 
-<!-- ══ BARRA DE DESCONTO ══════════════════════════ -->
-<div id="discount-bar">
-  <div class="dbar-inner">
-    <span class="dbar-badge">VOCÊ GANHOU 33% DE DESCONTO</span>
-    <div class="dbar-timer">
-      <div class="dbar-unit"><span id="cnt-d">--</span><small>dias</small></div>
-      <div class="dbar-sep">:</div>
-      <div class="dbar-unit"><span id="cnt-h">--</span><small>hrs</small></div>
-      <div class="dbar-sep">:</div>
-      <div class="dbar-unit"><span id="cnt-m">--</span><small>min</small></div>
-      <div class="dbar-sep">:</div>
-      <div class="dbar-unit"><span id="cnt-s">--</span><small>seg</small></div>
+<!-- ══ TOPBAR SEMANA DA MATERNIDADE LEVE ══════════════════════════ -->
+<div class="db-topbar" role="region" aria-label="Topbar Consulta - Semana da Maternidade Leve">
+  <div class="db-inner">
+
+    <div class="db-logo-text">
+      <div class="db-logo-semana">Semana da</div>
+      <div class="db-logo-maternidade">MATERNIDADE</div>
+      <div class="db-logo-leve">Leve</div>
     </div>
+
+    <div class="db-middle">
+      <div class="db-linha1">para conversar com quem entende e te acolhe,</div>
+      <div class="db-linha2">você ganha <span class="db-destaque">33% DE DESCONTO</span></div>
+    </div>
+
+    <div class="db-right">
+      <div class="db-timer">
+        <div class="db-box"><div class="db-num" id="db-d">00</div><div class="db-lab">dias</div></div>
+        <div class="db-sep">:</div>
+        <div class="db-box"><div class="db-num" id="db-h">00</div><div class="db-lab">horas</div></div>
+        <div class="db-sep">:</div>
+        <div class="db-box"><div class="db-num" id="db-m">00</div><div class="db-lab">min</div></div>
+        <div class="db-sep">:</div>
+        <div class="db-box"><div class="db-num" id="db-s">00</div><div class="db-lab">seg</div></div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -971,33 +1064,51 @@ a{text-decoration:none;color:inherit}
         <p>Essa consulta é indicada para bebês de 0 a 12 meses que estão com dificuldade de sono e/ou amamentação, e mães que querem orientações práticas e personalizadas, não apenas mais informação.</p>
       </div>
 
-      <div class="promo-countdown">
-        <p class="promo-label">OFERTA EXPIRA EM</p>
-        <div class="promo-timer">
-          <div class="promo-unit"><span id="cnt2-d">--</span><small>dias</small></div>
-          <div class="promo-sep">:</div>
-          <div class="promo-unit"><span id="cnt2-h">--</span><small>hrs</small></div>
-          <div class="promo-sep">:</div>
-          <div class="promo-unit"><span id="cnt2-m">--</span><small>min</small></div>
-          <div class="promo-sep">:</div>
-          <div class="promo-unit"><span id="cnt2-s">--</span><small>seg</small></div>
+      <div class="mrn-dealbox" data-mrn-timer="1">
+
+        <div class="mrn-logo">
+          <div class="mrn-logo-semana">Semana da</div>
+          <div class="mrn-logo-maternidade">MATERNIDADE</div>
+          <div class="mrn-logo-leve">Leve</div>
         </div>
-      </div>
 
-      <div class="price-glass">
-        <p class="price-discount-tag">33% DE DESCONTO</p>
-        <p class="price-de">de <s>R$ 597</s></p>
-        <p class="price-from">à vista por</p>
-        <p class="price-main"><sup>R$</sup>397</p>
-        <p class="price-or">ou parcelado em</p>
-        <p class="price-install"><strong>12x de R$ 37,xx</strong> no cartão</p>
-      </div>
+        <div class="mrn-divider"></div>
 
-      <br>
-      <a href="https://payfast.greenn.com.br/122437/offer/9lergg?cupom=DESCESPECIAL&ch_id=22216" class="btn-cta">
-        Quero minha hora com a Day
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
+        <div class="mrn-destaque">
+          <div class="mrn-destaque-pre">você ganha</div>
+          <div class="mrn-destaque-valor">33% de desconto</div>
+        </div>
+
+        <div class="mrn-timer" aria-label="Contagem regressiva">
+          <div class="mrn-tcard"><div class="mrn-tval" data-unit="d">00</div><div class="mrn-tlab">dias</div></div>
+          <div class="mrn-tcard"><div class="mrn-tval" data-unit="h">00</div><div class="mrn-tlab">horas</div></div>
+          <div class="mrn-tcard"><div class="mrn-tval" data-unit="m">00</div><div class="mrn-tlab">min</div></div>
+          <div class="mrn-tcard"><div class="mrn-tval" data-unit="s">00</div><div class="mrn-tlab">seg</div></div>
+        </div>
+
+        <div class="mrn-divider"></div>
+
+        <div class="mrn-offer">
+          <div class="mrn-old">de R$ 597,00</div>
+          <div class="mrn-por">por apenas</div>
+          <div class="mrn-installment-pill">12x de R$ 40,82</div>
+          <div class="mrn-sub">ou à vista por <strong>R$ 397,00</strong></div>
+        </div>
+
+        <div class="mrn-divider"></div>
+
+        <div class="mrn-coupon">
+          <div class="mrn-pill" aria-label="Cupom de desconto">
+            <span class="mrn-pilltxt">use o cupom</span>
+            <span class="mrn-code">CONSULTALEVE</span>
+          </div>
+        </div>
+
+        <a class="mrn-cta-btn" href="https://payfast.greenn.com.br/122437/offer/7iWYFp?ch_id=22216" target="_blank" rel="noopener">
+          Quero minha consulta agora
+        </a>
+
+      </div>
 
       <div class="trust-row">
         <span class="trust-item"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Compra 100% segura</span>
@@ -1048,28 +1159,42 @@ a{text-decoration:none;color:inherit}
 
 
 <script>
-// Countdown — válido até domingo 23h59, zona morta dom 23h59 → seg 00h10
+// Countdown — conta até domingo 23h59 (BRT local), freeze dom 23h59 → seg 00h10
 (function(){
-  function getTarget(){
-    var now=new Date(),day=now.getDay(),h=now.getHours(),m=now.getMinutes();
-    if((day===0&&h===23&&m>=59)||(day===1&&h===0&&m<10))return null;
-    var t=new Date(now),days=day===0?0:7-day;
-    t.setDate(t.getDate()+days);t.setHours(23,59,0,0);return t;
-  }
   function pad(n){return String(n).padStart(2,'0')}
-  function setTimer(prefix,diff){
-    document.getElementById(prefix+'-d').textContent=pad(Math.floor(diff/86400000));
-    document.getElementById(prefix+'-h').textContent=pad(Math.floor(diff/3600000)%24);
-    document.getElementById(prefix+'-m').textContent=pad(Math.floor(diff/60000)%60);
-    document.getElementById(prefix+'-s').textContent=pad(Math.floor(diff/1000)%60);
+  function endSunday(now){
+    var day=now.getDay(),diff=(7-day)%7,d=new Date(now);
+    d.setDate(now.getDate()+diff);d.setHours(23,59,0,0);return d;
+  }
+  function monday0010(now){
+    var day=now.getDay(),diff=(8-day)%7,d=new Date(now);
+    d.setDate(now.getDate()+diff);d.setHours(0,10,0,0);
+    if(day===1){var t=new Date(now);t.setHours(0,10,0,0);if(now<t)return t;if(diff===0)d.setDate(now.getDate()+7)}
+    return d;
+  }
+  function freeze(now){return now>=endSunday(now)&&now<monday0010(now)}
+  function computeValues(){
+    var now=new Date();
+    if(freeze(now))return{d:0,h:0,m:0,s:0};
+    var target=endSunday(now);
+    if(now>target){target=new Date(target);target.setDate(target.getDate()+7)}
+    var total=Math.max(0,Math.floor((target-now)/1000));
+    return{
+      d:Math.floor(total/86400),
+      h:Math.floor((total%86400)/3600),
+      m:Math.floor((total%3600)/60),
+      s:total%60
+    };
   }
   function tick(){
-    var target=getTarget(),bar=document.getElementById('discount-bar'),promo=document.querySelector('.promo-countdown');
-    if(!target){bar.style.display='none';if(promo)promo.style.display='none';return;}
-    bar.style.display='';if(promo)promo.style.display='';
-    var diff=Math.max(0,target-new Date());
-    setTimer('cnt',diff);
-    setTimer('cnt2',diff);
+    var v=computeValues();
+    // Topbar
+    var ids=['db-d','db-h','db-m','db-s'],keys=['d','h','m','s'];
+    for(var i=0;i<4;i++){var el=document.getElementById(ids[i]);if(el)el.textContent=pad(v[keys[i]])}
+    // Dealbox(es)
+    document.querySelectorAll('.mrn-dealbox[data-mrn-timer="1"]').forEach(function(box){
+      keys.forEach(function(u){var el=box.querySelector('[data-unit="'+u+'"]');if(el)el.textContent=pad(v[u])})
+    });
   }
   tick();setInterval(tick,1000);
 })();
