@@ -47,7 +47,7 @@ const Hero = () => (
         <img className="w-full h-[520px] object-cover object-top rounded-t-[200px] brightness-[1.02] contrast-[1.02]" src={dayBaby1} alt="Dayane dos Anjos com bebê" />
         <div className="absolute -left-8 bottom-[52px] bg-card rounded-[18px] p-4 px-5 w-[196px] shadow-[0_12px_40px_rgba(0,0,0,0.15)]">
           <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-primary mb-1">Alunas</div>
-          <div className="font-serif text-[28px] text-foreground leading-none mb-0.5">+21.000</div>
+          <div className="font-serif text-[28px] text-foreground leading-none mb-0.5">+30.000</div>
           <div className="text-xs text-ink-soft">em mais de 20 países</div>
         </div>
       </RevealOnScroll>

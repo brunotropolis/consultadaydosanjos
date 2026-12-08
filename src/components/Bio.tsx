@@ -2,7 +2,7 @@ import RevealOnScroll from "./RevealOnScroll";
 import dayBio from "@/assets/day-bio.jpg";
 
 const stats = [
-  { val: "+21k", lbl: "alunas" },
+  { val: "+30k", lbl: "alunas" },
   { val: "782k", lbl: "YouTube" },
   { val: "615k", lbl: "Instagram" },
   { val: "651k", lbl: "TikTok" },
